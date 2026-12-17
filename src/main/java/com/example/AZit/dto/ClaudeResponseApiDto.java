@@ -28,10 +28,14 @@ public class ClaudeResponseApiDto {
 
     // Claude 응답 텍스트만 가져오기
     public String getTextContent() {
-        if (content != null && !content.isEmpty()) {
-            return content.get(0).getText();
+        if (content == null) {
+            return "";
         }
-        return "";
+        return content.stream()
+                .filter(c-> "text".equals(c.getType()))
+                .map(Content::getText)
+                .findFirst()
+                .orElse("");
     }
 
     //error 답변인 경우 해당 함수 호출

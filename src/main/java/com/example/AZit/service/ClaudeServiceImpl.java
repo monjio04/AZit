@@ -14,8 +14,8 @@ import java.util.List;
 public class ClaudeServiceImpl implements ClaudeService {
     private final ClaudeConfig claudeConfig;
 
-    private String modelVersion = "claude-3-haiku-20240307";	//사용할 모델명
-    private int maxTokens = 1000;					//최대 사용 가능한 토큰 수
+    private String modelVersion = "claude-haiku-5-5";	//사용할 모델명
+    private int maxTokens = 4000;					//최대 사용 가능한 토큰 수
 
     /*
      * 입력 매개변수 : "질문내용"

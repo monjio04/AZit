@@ -1,0 +1,23 @@
+### 1. 사용자 생성
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{"nickName": "죠스", "email": "test@example.com"}
+
+### 2. 추억 저장
+POST http://localhost:8080/users/2/memory
+Content-Type: application/json
+
+{"answer1": "초등학교 4학년 때의 이야기", "answer2": "비오는 날 자전거를 타고 놀았다. 친구와 빗 속을 마음껏 누비는 것이 행복했다.", "answer3": "성인이 되니 사람들 눈치가 보이니 하고 싶은 것을 마음껏 할 수 없다. 그 때의 자유로운 느낌이 그립다."}
+
+### 3. 분석 (Claude 호출)
+POST http://localhost:8080/users/2/memory/2/analyze
+
+### 4. 곡 생성 (Replicate 호출, 오래 걸림)
+POST http://localhost:8080/replicate/musicgen/create
+Content-Type: application/json
+
+{"elementId": 1}
+
+### 5. 아카이브
+GET http://localhost:8080/archive
