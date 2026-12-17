@@ -50,8 +50,15 @@ public class MemoryMusicService {
                 .map(response -> {
                     try {
                         ObjectMapper mapper = new ObjectMapper();
-                        MusicElementsResponse elements = mapper.readValue(
-                                response.getTextContent().trim(), MusicElementsResponse.class);
+                        String text = response.getTextContent();
+                        int start = text.indexOf("{");
+                        int end = text.indexOf("}");
+                        if (start == -1 || end == -1 || end<start) {
+                            throw new RuntimeException("Claude 응답에 JSO이 없음: " + text);
+                        }
+                        String json = text.substring(start, end+1);
+
+                        MusicElementsResponse elements = mapper.readValue(json, MusicElementsResponse.class);
 
                         Elements element = Elements.builder()
                                 .memory(memory)
