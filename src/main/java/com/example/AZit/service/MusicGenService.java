@@ -30,7 +30,7 @@ public class MusicGenService {
             .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
             .build();
     private final ElementsRepository elementsRepository;
-    private final AwsS3Service ncpStorageService;
+    private final AwsS3Service AwsStorageService;
     private final SongsRepository songsRepository;
     private final WebClient replicateWebClient;
     private final FileDownloader fileDownloader;
@@ -125,9 +125,9 @@ public class MusicGenService {
         Songs savedSong = songsRepository.save(songs); // 여기서 ID가 생성됨!
         Long realSongId = savedSong.getId();
 
-        String wavS3 = ncpStorageService.uploadFile("song/" + realSongId + "/music.wav", wavPath);
-        String midiS3 = ncpStorageService.uploadFile("song/" + realSongId + "/music.mid", midiPath);
-        String svgS3 = ncpStorageService.uploadFile("song/" + realSongId + "/music.svg", svgPath);
+        String wavS3 = AwsStorageService.uploadFile("song/" + realSongId + "/music.wav", wavPath);
+        String midiS3 = AwsStorageService.uploadFile("song/" + realSongId + "/music.mid", midiPath);
+        String svgS3 = AwsStorageService.uploadFile("song/" + realSongId + "/music.svg", svgPath);
 
 
         savedSong.setWavUrl(wavS3);
