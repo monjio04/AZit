@@ -1,5 +1,5 @@
 # 1. Python 3.9 slim 이미지 사용
-FROM python:3.9-slim-bullseye
+FROM python:3.9-slim-bookworm
 
 # 2. Debian 미러를 한국 서버로 교체 (또는 재시도 로직 포함)
 RUN apt-get update && apt-get install -y --no-install-recommends \
